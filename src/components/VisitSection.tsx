@@ -59,12 +59,12 @@ export function VisitSection({
           {/* Left: Location, Map & Actions */}
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              {/* Embedded Map Preview with Twilight Exterior Backup Behind */}
+              {/* Embedded Map Preview with Real Church Entrance Fallback Behind */}
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#E3DFD7] bg-[#141E2B]">
                 <SafeImage
-                  src={CHURCH_INFO.images.exteriorTwilight}
-                  alt="House of Prayer Church courtyard in Bengaluru at twilight"
-                  className="absolute inset-0 h-full w-full object-cover opacity-50"
+                  src={CHURCH_INFO.images.churchEntrance}
+                  alt="House of Prayer Church entrance signboard in Huskur, Bengaluru"
+                  className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-50"
                 />
                 <iframe
                   title="House of Prayer Church location map in Huskur, Bengaluru"
@@ -75,8 +75,34 @@ export function VisitSection({
                 />
               </div>
 
+              {/* Real Church Entrance & Signboard Strip */}
+              <figure className="mt-4 flex flex-col overflow-hidden rounded-lg border border-[#E3DFD7] bg-[#FAF9F7] sm:flex-row sm:items-center">
+                <div className="aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#EAE6DE] sm:h-28 sm:w-44 sm:aspect-auto">
+                  <SafeImage
+                    src={CHURCH_INFO.images.churchEntrance}
+                    alt="House of Prayer Church Joshua Gospel Ministries signboard showing Sunday 11:00 AM to 1:00 PM worship timings"
+                    className="h-full w-full object-cover object-[center_30%]"
+                  />
+                </div>
+                <figcaption className="p-4 text-xs leading-relaxed text-[#47505C]">
+                  <p className="font-semibold text-[#141E2B]">
+                    {CHURCH_INFO.ministryName}
+                  </p>
+                  <p className="mt-1">
+                    {pickText(
+                      {
+                        te: 'సింగెన అగ్రహారం రోడ్‌లో ఫ్రూట్ మార్కెట్ ఎదురుగా హౌస్ ఆఫ్ ప్రేయర్ చర్చ్ బోర్డును గమనించండి.',
+                        kn: 'ಸಿಂಗೇನ ಅಗ್ರಹಾರ ರಸ್ತೆಯಲ್ಲಿ ಫ್ರೂಟ್ ಮಾರ್ಕೆಟ್ ಎದುರು ಹೌಸ್ ಆಫ್ ಪ್ರೇಯರ್ ಚರ್ಚ್ ನಾಮಫಲಕವನ್ನು ಗಮನಿಸಿ.',
+                        en: 'Look for the House of Prayer Church signboard opposite the Fruit Market on Singena Agrahara Road.',
+                      },
+                      language
+                    )}
+                  </p>
+                </figcaption>
+              </figure>
+
               {/* Clean Definition List */}
-              <dl className="mt-8 divide-y divide-[#E3DFD7] border-t border-[#E3DFD7] text-sm">
+              <dl className="mt-6 divide-y divide-[#E3DFD7] border-t border-[#E3DFD7] text-sm">
                 <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
                   <dt className="text-xs font-semibold text-[#58606B] shrink-0 sm:w-28">
                     {pickText({ te: 'చిరునామా', kn: 'ವಿಳಾಸ', en: 'Address' }, language)}
@@ -92,10 +118,10 @@ export function VisitSection({
 
                 <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
                   <dt className="text-xs font-semibold text-[#58606B] shrink-0 sm:w-28">
-                    {pickText({ te: 'సమయాలు', kn: 'ಸಮಯ', en: 'Hours' }, language)}
+                    {pickText({ te: 'సమయాలు', kn: 'ಸಮಯ', en: 'Timings' }, language)}
                   </dt>
                   <dd className="text-[#1E242B] sm:text-right">
-                    <p>{pickText(CHURCH_INFO.hours, language)}</p>
+                    <p className="font-medium text-[#141E2B]">{pickText(CHURCH_INFO.hours, language)}</p>
                     <p className="mt-1 text-xs text-[#58606B]">
                       {pickText(CHURCH_INFO.sundayNote, language)}
                     </p>
@@ -106,12 +132,33 @@ export function VisitSection({
                   <dt className="text-xs font-semibold text-[#58606B] shrink-0 sm:w-28">
                     {pickText({ te: 'ఫోన్', kn: 'ಫೋನ್', en: 'Phone' }, language)}
                   </dt>
-                  <dd className="sm:text-right">
+                  <dd className="flex flex-wrap gap-x-3 gap-y-1 sm:justify-end tabular-nums">
                     <a
                       href={CHURCH_INFO.phoneHref}
-                      className="font-semibold text-[#1E3A5F] hover:underline tabular-nums"
+                      className="font-semibold text-[#1E3A5F] hover:underline whitespace-nowrap"
                     >
                       {CHURCH_INFO.phoneDisplay}
+                    </a>
+                    <span aria-hidden="true" className="text-[#9CA3AF]">·</span>
+                    <a
+                      href={CHURCH_INFO.secondaryPhoneHref}
+                      className="font-semibold text-[#1E3A5F] hover:underline whitespace-nowrap"
+                    >
+                      {CHURCH_INFO.secondaryPhoneDisplay}
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
+                  <dt className="text-xs font-semibold text-[#58606B] shrink-0 sm:w-28">
+                    {pickText({ te: 'ఇమెయిల్', kn: 'ಇಮೇಲ್', en: 'Email' }, language)}
+                  </dt>
+                  <dd className="sm:text-right">
+                    <a
+                      href={CHURCH_INFO.emailHref}
+                      className="font-medium text-[#1E3A5F] hover:underline break-all"
+                    >
+                      {CHURCH_INFO.email}
                     </a>
                   </dd>
                 </div>

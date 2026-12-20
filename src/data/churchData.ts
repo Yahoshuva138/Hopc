@@ -49,6 +49,7 @@ export interface PrayerEntry {
 
 export const CHURCH_INFO = {
   shortName: 'House of Prayer',
+  ministryName: 'Joshua Gospel Ministries',
   pastorName: {
     te: 'పాస్టర్ పి. వినోద్ కుమార్',
     kn: 'ಪಾಸ್ಟರ್ ಪಿ. ವಿನೋದ್ ಕುಮಾರ್',
@@ -63,17 +64,21 @@ export const CHURCH_INFO = {
     kn: 'ಫ್ರೂಟ್ ಮಾರ್ಕೆಟ್ ಎದುರು, ಅರುಪದೈ ಹೋಮ್ ಆವರಣದಲ್ಲಿ',
     en: 'Located in Arupadai Home, opposite Fruit Market',
   },
+  email: 'Hopcblr@gmail.com',
+  emailHref: 'mailto:Hopcblr@gmail.com',
   phoneDisplay: '+91 95021 44994',
   phoneHref: 'tel:+919502144994',
+  secondaryPhoneDisplay: '+91 99897 17507',
+  secondaryPhoneHref: 'tel:+919989717507',
   hours: {
-    te: 'ప్రతిరోజూ తెరిచి ఉంటుంది · రాత్రి 9:00 వరకు',
-    kn: 'ಪ್ರತಿದಿನ ತೆರೆದಿರುತ್ತದೆ · ರಾತ್ರಿ 9:00 ರವರೆಗೆ',
-    en: 'Open daily · Closes 9:00 PM',
+    te: 'ప్రతి ఆదివారం · ఉ. 11:00 – మ. 1:00',
+    kn: 'ಪ್ರತಿ ಭಾನುವಾರ · ಬೆ. 11:00 – ಮ. 1:00',
+    en: 'Every Sunday · 11:00 AM – 1:00 PM',
   },
   sundayNote: {
-    te: 'ఆదివారం ఆరాధన ఉదయం 9:00 గంటల నుండి ప్రారంభమవుతుంది',
-    kn: 'ಭಾನುವಾರದ ಆರಾಧನೆ ಬೆಳಿಗ್ಗೆ 9:00 ಗಂಟೆಯಿಂದ ಆರಂಭವಾಗುತ್ತದೆ',
-    en: 'Sunday fellowship gathers from 9:00 AM onwards',
+    te: 'తెలుగు & కన్నడ ఆరాధన · ప్రతి ఆదివారం ఉ. 11:00 నుండి మ. 1:00 వరకు',
+    kn: 'ತೆಲುಗು ಮತ್ತು ಕನ್ನಡ ಆರಾಧನೆ · ಪ್ರತಿ ಭಾನುವಾರ ಬೆ. 11:00 ರಿಂದ ಮ. 1:00 ರವರೆಗೆ',
+    en: 'Telugu & Kannada Worship · Sundays 11:00 AM to 1:00 PM',
   },
   mapsShareUrl: 'https://maps.app.goo.gl/odd8nU8uKtHPYM5k7',
   mapsEmbedUrl:
@@ -96,6 +101,7 @@ export const CHURCH_INFO = {
     heroSanctuary: '/src/assets/images/hero_sanctuary_light_1797748158968.jpg',
     fellowshipPrayer: '/src/assets/images/fellowship_prayer_gathering_1797748159228.jpg',
     exteriorTwilight: '/src/assets/images/church_exterior_bengaluru_1797748160095.jpg',
+    churchEntrance: '/assets/aistudio/image_311107cd.png',
   },
 } as const;
 
@@ -108,9 +114,9 @@ export const GATHERINGS: GatheringItem[] = [
       en: 'Sunday Worship & Word',
     },
     timing: {
-      te: 'ఆదివారాలు · ఉదయం 9:00 నుండి',
-      kn: 'ಭಾನುವಾರ · ಬೆಳಿಗ್ಗೆ 9:00 ರಿಂದ',
-      en: 'Sundays · From 9:00 AM',
+      te: 'ప్రతి ఆదివారం · ఉ. 11:00 – మ. 1:00',
+      kn: 'ಪ್ರತಿ ಭಾನುವಾರ · ಬೆ. 11:00 – ಮ. 1:00',
+      en: 'Every Sunday · 11:00 AM – 1:00 PM',
     },
     summary: {
       te: 'తెలుగు మరియు కన్నడ స్తుతి ఆరాధన, బైబిల్ వాక్య బోధన, మరియు బెంగళూరులోని కుటుంబాల కోసం ప్రార్థనలతో జరిగే వారపు కూడిక.',
@@ -118,9 +124,9 @@ export const GATHERINGS: GatheringItem[] = [
       en: 'Weekly congregation gathering centered on heartfelt Telugu and Kannada worship, Scripture teaching, and prayer for families across Bengaluru.',
     },
     note: {
-      te: 'ఖచ్చితమైన సమయాల కోసం ఫోన్ చేయండి',
-      kn: 'ನಿಖರ ಸಮಯಕ್ಕಾಗಿ ಕರೆ ಮಾಡಿ',
-      en: 'Call to confirm service session times',
+      te: 'తెలుగు & కన్నడ ఆరాధన సమయం',
+      kn: 'ತೆಲುಗು ಮತ್ತು ಕನ್ನಡ ಆರಾಧನೆ ಸಮಯ',
+      en: 'Telugu & Kannada worship service',
     },
   },
   {
@@ -177,9 +183,9 @@ export const GATHERINGS: GatheringItem[] = [
       en: 'Open Prayer & Testimonies',
     },
     timing: {
-      te: 'ప్రతిరోజూ · రాత్రి 9:00 వరకు',
-      kn: 'ಪ್ರತಿದಿನ · ರಾತ್ರಿ 9:00 ರವರೆಗೆ',
-      en: 'Open Daily · Until 9:00 PM',
+      te: 'ఆదివారం సహవాసం · ఉ. 11:00 – మ. 1:00',
+      kn: 'ಭಾನುವಾರದ ಸಹವಾಸ · ಬೆ. 11:00 – ಮ. 1:00',
+      en: 'Sundays · 11:00 AM – 1:00 PM',
     },
     summary: {
       te: 'వ్యక్తిగత ప్రార్థన అవసరాలు, కుటుంబ కృతజ్ఞతలు మరియు శ్రమల నుండి సిలువ వైపు నడిపించిన విశ్వాస సాక్ష్యాల కోసం తెరిచిన ప్రార్థన మందిరం.',

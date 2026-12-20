@@ -104,7 +104,7 @@ export function HeroSection({ language, onLanguageChange }: HeroSectionProps) {
 
       {/* Operational Utility Ribbon */}
       <div className="border-b border-[#E3DFD7] bg-white">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-[#E3DFD7] px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[1.15fr_1.05fr_0.75fr_1.15fr] lg:divide-x md:px-8">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-[#E3DFD7] px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[1.08fr_1.18fr_0.72fr_1.1fr] lg:divide-x md:px-8">
           <a
             href="#visit"
             className="flex items-center gap-2.5 py-4 lg:pr-5 text-sm text-[#272C33] hover:text-[#1E3A5F] transition-colors whitespace-nowrap"

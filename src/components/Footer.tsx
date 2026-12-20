@@ -28,6 +28,9 @@ export function Footer({ language, onOpenPrayerModal }: FooterProps) {
               )}
             </p>
             <p className="mt-4 text-xs text-[#9DA8B6]">
+              {CHURCH_INFO.ministryName} · {pickText(CHURCH_INFO.hours, language)}
+            </p>
+            <p className="mt-1 text-xs text-[#9DA8B6]">
               {CHURCH_INFO.addressLine1} · {CHURCH_INFO.addressLine2}
             </p>
           </div>
@@ -78,12 +81,27 @@ export function Footer({ language, onOpenPrayerModal }: FooterProps) {
               {pickText({ te: 'సంప్రదించండి', kn: 'ಸಂಪರ್ಕಿಸಿ', en: 'Connect' }, language)}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#C9D0D8]">
-              <li>
+              <li className="flex flex-wrap items-center gap-x-2 tabular-nums">
                 <a
                   href={CHURCH_INFO.phoneHref}
-                  className="hover:text-white transition-colors tabular-nums"
+                  className="hover:text-white transition-colors whitespace-nowrap"
                 >
                   {CHURCH_INFO.phoneDisplay}
+                </a>
+                <span aria-hidden="true" className="text-[#6F7B8A]">·</span>
+                <a
+                  href={CHURCH_INFO.secondaryPhoneHref}
+                  className="hover:text-white transition-colors whitespace-nowrap"
+                >
+                  {CHURCH_INFO.secondaryPhoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CHURCH_INFO.emailHref}
+                  className="hover:text-white transition-colors"
+                >
+                  {CHURCH_INFO.email}
                 </a>
               </li>
               <li>
