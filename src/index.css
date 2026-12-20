@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Noto Serif Telugu", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Noto Serif Telugu", "Noto Sans Telugu", serif;
+
+  --color-canvas: #FAF9F7;
+  --color-surface: #FFFFFF;
+  --color-stone-soft: #F2F0EC;
+  --color-hairline: #E3DFD7;
+  --color-sanctuary: #141E2B;
+  --color-sanctuary-light: #1D2B3D;
+  --color-accent: #1E3A5F;
+  --color-accent-hover: #162B47;
+  --color-brass: #9A7B3E;
+  --color-brass-light: #C6A969;
+  --color-ink: #1E242B;
+  --color-muted: #58606B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
