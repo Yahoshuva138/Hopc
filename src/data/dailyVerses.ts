@@ -2,6 +2,8 @@ import type { LocalizedText } from './churchData';
 
 export interface DailyVerse {
   id: string;
+  image: string;
+  imageAlt: string;
   ref: LocalizedText;
   theme: LocalizedText;
   text: LocalizedText;
@@ -9,11 +11,14 @@ export interface DailyVerse {
 
 /**
  * Curated daily Scripture verses rotated by local calendar date.
+ * Each verse is paired with a unique custom landscape/sanctuary photograph.
  * English renderings use the public-domain King James Version (KJV).
  */
 export const DAILY_VERSES: DailyVerse[] = [
   {
     id: 'psalm-23-1',
+    image: '/src/assets/images/verse_shepherd_pasture_1797753610125.jpg',
+    imageAlt: 'Calm green pasture and winding stream bathed in golden sunrise mist',
     ref: {
       te: 'కీర్తనలు 23:1',
       kn: 'ಕೀರ್ತನೆಗಳು 23:1',
@@ -32,6 +37,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'psalm-46-1',
+    image: '/src/assets/images/verse_refuge_rock_1797753611302.jpg',
+    imageAlt: 'Granite mountain peaks mirrored in a still deep blue lake at dawn',
     ref: {
       te: 'కీర్తనలు 46:1',
       kn: 'ಕೀರ್ತನೆಗಳು 46:1',
@@ -50,6 +57,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'matthew-11-28',
+    image: '/src/assets/images/bible_morning_study_1797748159530.jpg',
+    imageAlt: 'Open Bible resting in quiet morning light on a wooden table',
     ref: {
       te: 'మత్తయి 11:28',
       kn: 'ಮತ್ತಾಯ 11:28',
@@ -68,6 +77,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'john-14-27',
+    image: '/src/assets/images/verse_peace_lake_1797753611893.jpg',
+    imageAlt: 'Mirror-still misty lake reflecting pale golden dawn skies',
     ref: {
       te: 'యోహాను 14:27',
       kn: 'ಯೋಹಾನ 14:27',
@@ -86,6 +97,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'proverbs-3-5',
+    image: '/src/assets/images/hero_sanctuary_light_1797748158968.jpg',
+    imageAlt: 'Sunlit pathway between wooden pews leading toward the cross in a calm sanctuary',
     ref: {
       te: 'సామెతలు 3:5–6',
       kn: 'ಜ್ಞಾನೋಕ್ತಿಗಳು 3:5–6',
@@ -104,6 +117,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'isaiah-41-10',
+    image: '/src/assets/images/verse_courage_light_1797753610737.jpg',
+    imageAlt: 'Golden sunbeams breaking through dark mountain clouds over distant peaks',
     ref: {
       te: 'యెషయా 41:10',
       kn: 'ಯೆಶಾಯ 41:10',
@@ -122,6 +137,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'psalm-121-1',
+    image: '/src/assets/images/verse_hills_help_1797753613310.jpg',
+    imageAlt: 'Layered misty blue hills rising toward a glowing golden dawn horizon',
     ref: {
       te: 'కీర్తనలు 121:1–2',
       kn: 'ಕೀರ್ತನೆಗಳು 121:1–2',
@@ -140,6 +157,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'psalm-147-3',
+    image: '/src/assets/images/worship_acoustic_hands_1797748158575.jpg',
+    imageAlt: 'Gentle warm worship atmosphere with acoustic guitar in soft sanctuary light',
     ref: {
       te: 'కీర్తనలు 147:3',
       kn: 'ಕೀರ್ತನೆಗಳು 147:3',
@@ -158,6 +177,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'lamentations-3-22',
+    image: '/src/assets/images/verse_morning_mercies_1797753611764.jpg',
+    imageAlt: 'Radiant golden-peach sunrise rising gently over quiet misty rolling hills',
     ref: {
       te: 'విలాపవాక్యములు 3:22–23',
       kn: 'ಪ್ರಲಾಪಗಳು 3:22–23',
@@ -176,6 +197,8 @@ export const DAILY_VERSES: DailyVerse[] = [
   },
   {
     id: 'joshua-1-9',
+    image: '/src/assets/images/church_exterior_bengaluru_1797748160095.jpg',
+    imageAlt: 'House of Prayer sanctuary standing peaceful at twilight in Bengaluru',
     ref: {
       te: 'యెహోషువ 1:9',
       kn: 'ಯೆಹೋಶುವ 1:9',

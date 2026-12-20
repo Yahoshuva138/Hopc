@@ -115,8 +115,9 @@ test('getDailyVerseIndex is deterministic within a day and advances next day', (
   assert.ok(idxMorning >= 0 && idxMorning < total);
 });
 
-test('all daily verses include non-empty Telugu, Kannada, and English text', () => {
+test('all daily verses include non-empty Telugu, Kannada, English text and unique local artwork', () => {
   assert.ok(DAILY_VERSES.length >= 7);
+  const images = new Set<string>();
   for (const verse of DAILY_VERSES) {
     assert.ok(verse.text.te.trim().length > 0);
     assert.ok(verse.text.kn.trim().length > 0);
@@ -124,5 +125,8 @@ test('all daily verses include non-empty Telugu, Kannada, and English text', () 
     assert.ok(verse.ref.te.trim().length > 0);
     assert.ok(verse.ref.kn.trim().length > 0);
     assert.ok(verse.ref.en.trim().length > 0);
+    assert.ok(verse.image.startsWith('/src/assets/images/'));
+    assert.ok(!images.has(verse.image), `Duplicate verse image: ${verse.image}`);
+    images.add(verse.image);
   }
 });
