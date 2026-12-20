@@ -173,3 +173,28 @@ export function countByCategory(items: readonly MediaItem[]): Record<MediaCatego
     { all: 0, sermons: 0, revival: 0, shorts: 0 }
   );
 }
+
+/**
+ * Returns a deterministic index for the given local calendar day so every
+ * visitor in the same time zone sees the same verse all day.
+ */
+export function getDailyVerseIndex(date: Date, total: number): number {
+  if (total <= 0) return 0;
+  const dayStamp = Math.floor(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000
+  );
+  return ((dayStamp % total) + total) % total;
+}
+
+export function formatVerseDate(date: Date, language: Language): string {
+  const locale = language === 'te' ? 'te-IN' : language === 'kn' ? 'kn-IN' : 'en-IN';
+  try {
+    return date.toLocaleDateString(locale, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+  } catch {
+    return date.toDateString();
+  }
+}

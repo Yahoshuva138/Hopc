@@ -4,11 +4,13 @@ import {
   buildPrayerEntry,
   countByCategory,
   filterMediaItems,
+  getDailyVerseIndex,
   getYouTubeEmbedUrl,
   getYouTubeWatchUrl,
   validatePrayerRequest,
 } from './church';
 import { MEDIA_ITEMS } from '../data/churchData';
+import { DAILY_VERSES } from '../data/dailyVerses';
 
 test('filterMediaItems returns all items for category all and empty query', () => {
   const result = filterMediaItems(MEDIA_ITEMS, 'all', '');
@@ -96,4 +98,31 @@ test('buildPrayerEntry trims fields and stamps ISO date', () => {
   assert.equal(entry.message, 'Praise God for answered prayers for our family.');
   assert.equal(entry.createdAt, '2026-12-20T06:30:00.000Z');
   assert.ok(entry.id.startsWith('pr_'));
+});
+
+test('getDailyVerseIndex is deterministic within a day and advances next day', () => {
+  const morning = new Date(2026, 11, 19, 6, 0, 0);
+  const evening = new Date(2026, 11, 19, 23, 59, 0);
+  const nextDay = new Date(2026, 11, 20, 0, 5, 0);
+  const total = DAILY_VERSES.length;
+
+  const idxMorning = getDailyVerseIndex(morning, total);
+  const idxEvening = getDailyVerseIndex(evening, total);
+  const idxNext = getDailyVerseIndex(nextDay, total);
+
+  assert.equal(idxMorning, idxEvening);
+  assert.equal(idxNext, (idxMorning + 1) % total);
+  assert.ok(idxMorning >= 0 && idxMorning < total);
+});
+
+test('all daily verses include non-empty Telugu, Kannada, and English text', () => {
+  assert.ok(DAILY_VERSES.length >= 7);
+  for (const verse of DAILY_VERSES) {
+    assert.ok(verse.text.te.trim().length > 0);
+    assert.ok(verse.text.kn.trim().length > 0);
+    assert.ok(verse.text.en.trim().length > 0);
+    assert.ok(verse.ref.te.trim().length > 0);
+    assert.ok(verse.ref.kn.trim().length > 0);
+    assert.ok(verse.ref.en.trim().length > 0);
+  }
 });

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CovenantAboutSection } from './components/CovenantAboutSection';
+import { DailyVerseSection } from './components/DailyVerseSection';
 import { Footer } from './components/Footer';
 import { GatheringsSection } from './components/GatheringsSection';
 import { Header } from './components/Header';
@@ -54,6 +55,7 @@ export default function App() {
       <main>
         <HeroSection language={language} onLanguageChange={setLanguage} />
         <CovenantAboutSection language={language} />
+        <DailyVerseSection language={language} />
         <GatheringsSection
           language={language}
           onOpenPrayerModal={() => setIsPrayerModalOpen(true)}
