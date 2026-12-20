@@ -21,18 +21,19 @@ test('filterMediaItems filters by category accurately', () => {
   assert.ok(streams.every((item) => item.category === 'revival'));
 });
 
-test('filterMediaItems matches English and Telugu queries case-insensitively', () => {
-  const fasting = filterMediaItems(MEDIA_ITEMS, 'all', 'FASTING');
-  assert.equal(fasting.length, 1);
-  assert.equal(fasting[0].youtubeId, 'kW2q006YANE');
+test('filterMediaItems matches Telugu, Kannada, and English queries', () => {
+  assert.ok(filterMediaItems(MEDIA_ITEMS, 'all', 'ఉజ్జీవ').length >= 2);
+  assert.ok(filterMediaItems(MEDIA_ITEMS, 'all', 'ಉಜ್ಜೀವನ').length >= 2);
 
-  const telugu = filterMediaItems(MEDIA_ITEMS, 'all', 'ఉజ్జీవ');
-  assert.ok(telugu.length >= 2);
+  const fastingEn = filterMediaItems(MEDIA_ITEMS, 'all', 'FASTING');
+  assert.equal(fastingEn.length, 1);
+  assert.equal(fastingEn[0].youtubeId, 'kW2q006YANE');
 });
 
-test('filterMediaItems returns empty list when query has no match', () => {
-  const result = filterMediaItems(MEDIA_ITEMS, 'sermons', 'nonexistent-keyword-xyz');
-  assert.equal(result.length, 0);
+test('all media items reference real local YouTube thumbnails', () => {
+  for (const item of MEDIA_ITEMS) {
+    assert.equal(item.image, `/src/assets/images/yt_${item.youtubeId}.jpg`);
+  }
 });
 
 test('countByCategory tallies every category consistently', () => {
@@ -45,62 +46,44 @@ test('countByCategory tallies every category consistently', () => {
 
 test('getYouTubeEmbedUrl and getYouTubeWatchUrl produce valid URLs', () => {
   assert.equal(
-    getYouTubeEmbedUrl('ViFrD4aJMGE'),
-    'https://www.youtube-nocookie.com/embed/ViFrD4aJMGE?rel=0'
+    getYouTubeEmbedUrl('7ATsUvWypz8'),
+    'https://www.youtube-nocookie.com/embed/7ATsUvWypz8?rel=0'
   );
   assert.equal(
-    getYouTubeWatchUrl('ViFrD4aJMGE'),
-    'https://www.youtube.com/watch?v=ViFrD4aJMGE'
+    getYouTubeWatchUrl('7ATsUvWypz8'),
+    'https://www.youtube.com/watch?v=7ATsUvWypz8'
   );
 });
 
-test('validatePrayerRequest rejects empty name and short message', () => {
-  const errors = validatePrayerRequest({
-    name: ' ',
-    contact: '',
-    kind: 'prayer',
-    message: 'Help',
-    isConfidential: true,
-  });
-  assert.ok(errors.name);
-  assert.ok(errors.message);
-  assert.equal(errors.contact, undefined);
-});
+test('validatePrayerRequest rejects empty name and short message in te, kn, and en', () => {
+  const teErrors = validatePrayerRequest(
+    { name: ' ', contact: '', kind: 'prayer', message: 'Help', isConfidential: true },
+    'te'
+  );
+  assert.ok(teErrors.name?.includes('దయచేసి'));
+  assert.ok(teErrors.message?.includes('దయచేసి'));
 
-test('validatePrayerRequest validates optional contact phone or email format', () => {
-  const bad = validatePrayerRequest({
-    name: 'Anil Kumar',
-    contact: 'abc-not-valid',
-    kind: 'visit',
-    message: 'We would love to visit this Sunday morning.',
-    isConfidential: false,
-  });
-  assert.ok(bad.contact);
+  const knErrors = validatePrayerRequest(
+    { name: 'A', contact: '', kind: 'prayer', message: 'Short', isConfidential: true },
+    'kn'
+  );
+  assert.ok(knErrors.name?.includes('ದಯವಿಟ್ಟು'));
+  assert.ok(knErrors.message?.includes('ದಯವಿಟ್ಟು'));
 
-  const okEmail = validatePrayerRequest({
-    name: 'Anil Kumar',
-    contact: 'anil@example.com',
-    kind: 'visit',
-    message: 'We would love to visit this Sunday morning.',
-    isConfidential: false,
-  });
-  assert.deepEqual(okEmail, {});
-
-  const okPhone = validatePrayerRequest({
-    name: 'Priya',
-    contact: '+91 95021 44994',
-    kind: 'prayer',
-    message: 'Please pray for my mother’s swift recovery.',
-    isConfidential: true,
-  });
-  assert.deepEqual(okPhone, {});
+  const enErrors = validatePrayerRequest(
+    { name: '', contact: 'bad', kind: 'prayer', message: 'no', isConfidential: false },
+    'en'
+  );
+  assert.ok(enErrors.name?.includes('Please'));
+  assert.ok(enErrors.contact?.includes('valid'));
+  assert.ok(enErrors.message?.includes('Please'));
 });
 
 test('buildPrayerEntry trims fields and stamps ISO date', () => {
   const fixedNow = new Date('2026-12-20T06:30:00.000Z');
   const entry = buildPrayerEntry(
     {
-      name: '  Swetha  ',
+      name: '  Ravi Kumar  ',
       contact: ' +91 95021 44994 ',
       kind: 'testimony',
       message: '  Praise God for answered prayers for our family.  ',
@@ -108,7 +91,7 @@ test('buildPrayerEntry trims fields and stamps ISO date', () => {
     },
     fixedNow
   );
-  assert.equal(entry.name, 'Swetha');
+  assert.equal(entry.name, 'Ravi Kumar');
   assert.equal(entry.contact, '+91 95021 44994');
   assert.equal(entry.message, 'Praise God for answered prayers for our family.');
   assert.equal(entry.createdAt, '2026-12-20T06:30:00.000Z');

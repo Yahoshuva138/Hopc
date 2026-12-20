@@ -1,4 +1,4 @@
-import type { MediaCategory, MediaItem, PrayerEntry, RequestKind } from '../data/churchData';
+import type { Language, MediaCategory, MediaItem, PrayerEntry, RequestKind } from '../data/churchData';
 
 export const PRAYER_STORAGE_KEY = 'hopc_bengaluru_prayer_requests_v1';
 
@@ -27,13 +27,18 @@ export function filterMediaItems(
     if (!matchesCategory) return false;
     if (!query) return true;
     const haystack = [
-      item.titleEn,
-      item.titleTe,
-      item.descriptionEn,
-      item.descriptionTe,
-      item.typeLabelEn,
-      item.typeLabelTe,
-      item.scriptureRef ?? '',
+      item.title.te,
+      item.title.kn,
+      item.title.en,
+      item.description.te,
+      item.description.kn,
+      item.description.en,
+      item.typeLabel.te,
+      item.typeLabel.kn,
+      item.typeLabel.en,
+      item.durationLabel.te,
+      item.durationLabel.kn,
+      item.durationLabel.en,
     ]
       .join(' ')
       .toLowerCase();
@@ -51,29 +56,55 @@ export function getYouTubeEmbedUrl(videoId: string): string {
   return `https://www.youtube-nocookie.com/embed/${cleanId}?rel=0`;
 }
 
-export function validatePrayerRequest(input: PrayerFormInput): ValidationErrors {
+export function validatePrayerRequest(
+  input: PrayerFormInput,
+  language: Language = 'te'
+): ValidationErrors {
   const errors: ValidationErrors = {};
   const trimmedName = input.name.trim();
   const trimmedContact = input.contact.trim();
   const trimmedMessage = input.message.trim();
 
   if (trimmedName.length < 2) {
-    errors.name = 'Please enter your name (at least 2 characters).';
+    errors.name =
+      language === 'te'
+        ? 'దయచేసి మీ పేరు నమోదు చేయండి (కనీసం 2 అక్షరాలు).'
+        : language === 'kn'
+        ? 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ (ಕನಿಷ್ಠ 2 ಅಕ್ಷರಗಳು).'
+        : 'Please enter your name (at least 2 characters).';
   }
 
   if (trimmedContact.length > 0) {
     const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact);
     const digitsOnly = trimmedContact.replace(/[^\d]/g, '');
-    const looksLikePhone = digitsOnly.length >= 7 && digitsOnly.length <= 15 && /^[+\d\s\-()]+$/.test(trimmedContact);
+    const looksLikePhone =
+      digitsOnly.length >= 7 &&
+      digitsOnly.length <= 15 &&
+      /^[+\d\s\-()]+$/.test(trimmedContact);
     if (!looksLikeEmail && !looksLikePhone) {
-      errors.contact = 'Enter a valid phone number or email address, or leave this blank.';
+      errors.contact =
+        language === 'te'
+          ? 'సరైన ఫోన్ నంబర్ లేదా ఇమెయిల్ ఇవ్వండి, లేదా ఖాళీగా వదిలివేయండి.'
+          : language === 'kn'
+          ? 'ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆ ಅಥವಾ ಇಮೇಲ್ ನೀಡಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.'
+          : 'Enter a valid phone number or email address, or leave this blank.';
     }
   }
 
   if (trimmedMessage.length < 10) {
-    errors.message = 'Please share a brief note (at least 10 characters).';
+    errors.message =
+      language === 'te'
+        ? 'దయచేసి కనీసం 10 అక్షరాల సందేశాన్ని వ్రాయండి.'
+        : language === 'kn'
+        ? 'ದಯವಿಟ್ಟು ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳ ಸಂದೇಶವನ್ನು ಬರೆಯಿರಿ.'
+        : 'Please share a brief note (at least 10 characters).';
   } else if (trimmedMessage.length > 1000) {
-    errors.message = 'Please keep your message under 1,000 characters.';
+    errors.message =
+      language === 'te'
+        ? 'దయచేసి మీ సందేశాన్ని 1,000 అక్షరాలలోపు ఉంచండి.'
+        : language === 'kn'
+        ? 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂದೇಶವನ್ನು 1,000 ಅಕ್ಷರಗಳ ಒಳಗೆ ಇರಿಸಿ.'
+        : 'Please keep your message under 1,000 characters.';
   }
 
   return errors;

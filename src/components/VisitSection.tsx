@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Check, Copy, ExternalLink, MapPin, Phone, Star } from 'lucide-react';
-import { CHURCH_INFO, type Language, type PrayerEntry } from '../data/churchData';
+import { Check, Copy, ExternalLink, MapPin, Phone } from 'lucide-react';
+import { CHURCH_INFO, pickText, type Language, type PrayerEntry } from '../data/churchData';
 import { PrayerForm } from './PrayerForm';
 import { SafeImage } from './SafeImage';
 
@@ -18,7 +18,6 @@ export function VisitSection({
   onDeleteEntry,
 }: VisitSectionProps) {
   const [copied, setCopied] = useState(false);
-  const isEn = language === 'en';
 
   const handleCopyAddress = async () => {
     try {
@@ -37,13 +36,21 @@ export function VisitSection({
     >
       <div className="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-24">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E]">
-            {isEn ? 'Visit & Connect' : 'సందర్శన & సంప్రదింపు'}
+          <p className="text-xs font-semibold tracking-widest text-[#9A7B3E]">
+            {pickText(
+              { te: 'సందర్శన & సంప్రదింపు', kn: 'ಭೇಟಿ ಮತ್ತು ಸಂಪರ್ಕ', en: 'Visit & Contact' },
+              language
+            )}
           </p>
-          <h2 className="mt-3 font-serif text-3xl md:text-4xl lg:text-[2.75rem] font-medium leading-[1.15] text-[#141E2B] text-balance">
-            {isEn
-              ? 'Come Pray With Us in Huskur, Bengaluru'
-              : 'బెంగళూరులోని హుస్కూరులో మాతో కలిసి ప్రార్థించండి'}
+          <h2 className="mt-3 font-serif text-3xl md:text-4xl lg:text-[2.55rem] font-medium leading-[1.25] text-[#141E2B] text-balance">
+            {pickText(
+              {
+                te: 'బెంగళూరులోని హుస్కూరులో మాతో కలిసి ప్రార్థించండి',
+                kn: 'ಬೆಂಗಳೂರಿನ ಹುಸ್ಕೂರಿನಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಪ್ರಾರ್ಥಿಸಿ',
+                en: 'Come Pray With Us in Huskur, Bengaluru',
+              },
+              language
+            )}
           </h2>
         </div>
 
@@ -72,32 +79,32 @@ export function VisitSection({
               <dl className="mt-8 divide-y divide-[#E3DFD7] border-t border-[#E3DFD7] text-sm">
                 <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
                   <dt className="text-xs font-semibold text-[#58606B] shrink-0 sm:w-28">
-                    {isEn ? 'Address' : 'చిరునామా'}
+                    {pickText({ te: 'చిరునామా', kn: 'ವಿಳಾಸ', en: 'Address' }, language)}
                   </dt>
                   <dd className="text-[#1E242B] sm:text-right">
                     <p>{CHURCH_INFO.addressLine1}</p>
                     <p>{CHURCH_INFO.addressLine2}</p>
                     <p className="mt-1 text-xs text-[#58606B]">
-                      {isEn ? CHURCH_INFO.landmarkEn : CHURCH_INFO.landmarkTe}
+                      {pickText(CHURCH_INFO.landmark, language)}
                     </p>
                   </dd>
                 </div>
 
                 <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
                   <dt className="text-xs font-semibold text-[#58606B] shrink-0 sm:w-28">
-                    {isEn ? 'Hours' : 'సమయాలు'}
+                    {pickText({ te: 'సమయాలు', kn: 'ಸಮಯ', en: 'Hours' }, language)}
                   </dt>
                   <dd className="text-[#1E242B] sm:text-right">
-                    <p>{isEn ? CHURCH_INFO.hoursEn : CHURCH_INFO.hoursTe}</p>
+                    <p>{pickText(CHURCH_INFO.hours, language)}</p>
                     <p className="mt-1 text-xs text-[#58606B]">
-                      {isEn ? CHURCH_INFO.sundayNoteEn : CHURCH_INFO.sundayNoteTe}
+                      {pickText(CHURCH_INFO.sundayNote, language)}
                     </p>
                   </dd>
                 </div>
 
                 <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
                   <dt className="text-xs font-semibold text-[#58606B] shrink-0 sm:w-28">
-                    {isEn ? 'Phone' : 'ఫోన్'}
+                    {pickText({ te: 'ఫోన్', kn: 'ಫೋನ್', en: 'Phone' }, language)}
                   </dt>
                   <dd className="sm:text-right">
                     <a
@@ -106,15 +113,6 @@ export function VisitSection({
                     >
                       {CHURCH_INFO.phoneDisplay}
                     </a>
-                  </dd>
-                </div>
-
-                <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
-                  <dt className="text-xs font-semibold text-[#58606B] shrink-0 sm:w-28">
-                    {isEn ? 'Plus Code' : 'ప్లస్ కోడ్'}
-                  </dt>
-                  <dd className="text-[#1E242B] sm:text-right tabular-nums">
-                    {CHURCH_INFO.plusCode}
                   </dd>
                 </div>
               </dl>
@@ -128,7 +126,16 @@ export function VisitSection({
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#1E3A5F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#162B47] transition-colors whitespace-nowrap"
               >
                 <MapPin className="h-4 w-4" aria-hidden="true" />
-                <span>{isEn ? 'Open in Google Maps' : 'గూగుల్ మ్యాప్స్‌లో తెరవండి'}</span>
+                <span>
+                  {pickText(
+                    {
+                      te: 'గూగుల్ మ్యాప్స్‌లో తెరవండి',
+                      kn: 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',
+                      en: 'Open in Google Maps',
+                    },
+                    language
+                  )}
+                </span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 
@@ -140,12 +147,22 @@ export function VisitSection({
                 {copied ? (
                   <>
                     <Check className="h-4 w-4 text-[#1E3A5F]" aria-hidden="true" />
-                    <span>{isEn ? 'Address Copied' : 'చిరునామా కాపీ అయింది'}</span>
+                    <span>
+                      {pickText(
+                        { te: 'చిరునామా కాపీ అయింది', kn: 'ವಿಳಾಸ ನಕಲಿಸಲಾಗಿದೆ', en: 'Address Copied' },
+                        language
+                      )}
+                    </span>
                   </>
                 ) : (
                   <>
                     <Copy className="h-4 w-4 text-[#58606B]" aria-hidden="true" />
-                    <span>{isEn ? 'Copy Address' : 'చిరునామా కాపీ'}</span>
+                    <span>
+                      {pickText(
+                        { te: 'చిరునామా కాపీ', kn: 'ವಿಳಾಸ ನಕಲಿಸಿ', en: 'Copy Address' },
+                        language
+                      )}
+                    </span>
                   </>
                 )}
               </button>
@@ -155,7 +172,7 @@ export function VisitSection({
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-[#CFCAC0] bg-white px-4 py-2.5 text-sm font-medium text-[#141E2B] hover:border-[#1E3A5F] transition-colors whitespace-nowrap"
               >
                 <Phone className="h-4 w-4 text-[#58606B]" aria-hidden="true" />
-                <span>{isEn ? 'Call Now' : 'కాల్ చేయండి'}</span>
+                <span>{pickText({ te: 'కాల్ చేయండి', kn: 'ಕರೆ ಮಾಡಿ', en: 'Call Church' }, language)}</span>
               </a>
             </div>
           </div>
@@ -165,13 +182,25 @@ export function VisitSection({
             id="prayer-form"
             className="rounded-lg border border-[#E3DFD7] bg-[#FAF9F7] p-7 md:p-9 lg:col-span-6"
           >
-            <h3 className="font-serif text-2xl md:text-[1.85rem] font-medium text-[#141E2B]">
-              {isEn ? 'Prayer Requests & Visit Notes' : 'ప్రార్థన విన్నపాలు & సందర్శన సమాచారం'}
+            <h3 className="font-serif text-2xl md:text-[1.75rem] font-medium text-[#141E2B]">
+              {pickText(
+                {
+                  te: 'ప్రార్థన విన్నపాలు & సందర్శన సమాచారం',
+                  kn: 'ಪ್ರಾರ್ಥನಾ ವಿನಂತಿಗಳು ಮತ್ತು ಭೇಟಿ ಮಾಹಿತಿ',
+                  en: 'Prayer Requests & Visit Notes',
+                },
+                language
+              )}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#58606B]">
-              {isEn
-                ? 'Let us know how we can pray for you or welcome your family this Sunday.'
-                : 'మేము మీ కోసం ఎలా ప్రార్థించాలో లేదా ఈ ఆదివారం మీ కుటుంబాన్ని ఎలా ఆహ్వానించాలో మాకు తెలియజేయండి.'}
+              {pickText(
+                {
+                  te: 'మేము మీ కోసం ఎలా ప్రార్థించాలో లేదా ఈ ఆదివారం మీ కుటుంబాన్ని ఎలా ఆహ్వానించాలో మాకు తెలియజేయండి.',
+                  kn: 'ನಾವು ನಿಮಗಾಗಿ ಹೇಗೆ ಪ್ರಾರ್ಥಿಸಬೇಕೆಂದು ಅಥವಾ ಈ ಭಾನುವಾರ ನಿಮ್ಮ ಕುಟುಂಬವನ್ನು ಹೇಗೆ ಸ್ವಾಗತಿಸಬೇಕೆಂದು ನಮಗೆ ತಿಳಿಸಿ.',
+                  en: 'Let us know how our church can pray for you or welcome your family this Sunday.',
+                },
+                language
+              )}
             </p>
             <div className="mt-6">
               <PrayerForm
@@ -182,50 +211,6 @@ export function VisitSection({
                 idPrefix="inline-prayer"
               />
             </div>
-          </div>
-        </div>
-
-        {/* Google Maps Community Ratings Strip (Real Data Only) */}
-        <div className="mt-16 border-t border-[#E3DFD7] pt-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="font-serif text-3xl font-semibold text-[#141E2B] tabular-nums">
-                {CHURCH_INFO.googleRating}
-              </span>
-              <div>
-                <div className="flex items-center gap-0.5 text-[#9A7B3E]" aria-label="5 out of 5 stars on Google Maps">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-current" aria-hidden="true" />
-                  ))}
-                </div>
-                <p className="mt-1 text-xs text-[#58606B]">
-                  {isEn
-                    ? `Rated 5.0 across ${CHURCH_INFO.googleReviewCount} Google Maps reviews`
-                    : `గూగుల్ మ్యాప్స్‌లో ${CHURCH_INFO.googleReviewCount} సమీక్షలలో 5.0 రేటింగ్`}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#47505C]">
-              {CHURCH_INFO.reviewers.map((rev) => (
-                <span key={rev.name}>
-                  <span className="font-semibold text-[#141E2B]">{rev.name}</span>
-                  <span aria-hidden="true"> · </span>
-                  <span className="text-[#58606B]">
-                    {isEn ? rev.whenEn : rev.whenTe}
-                  </span>
-                </span>
-              ))}
-            </div>
-
-            <a
-              href={CHURCH_INFO.mapsShareUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-semibold text-[#1E3A5F] hover:underline whitespace-nowrap shrink-0 self-start md:self-auto"
-            >
-              {isEn ? 'View on Google Maps' : 'గూగుల్ మ్యాప్స్‌లో చూడండి'}
-            </a>
           </div>
         </div>
       </div>

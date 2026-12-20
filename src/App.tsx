@@ -11,13 +11,13 @@ import { WatchModal } from './components/WatchModal';
 import type { Language, MediaItem, PrayerEntry } from './data/churchData';
 import { loadPrayerEntries, savePrayerEntries } from './utils/church';
 
-const LANGUAGE_STORAGE_KEY = 'hopc_bengaluru_lang_v1';
+const LANGUAGE_STORAGE_KEY = 'hopc_bengaluru_lang_v3';
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window === 'undefined') return 'en';
+    if (typeof window === 'undefined') return 'te';
     const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    return stored === 'te' ? 'te' : 'en';
+    return stored === 'kn' || stored === 'en' ? stored : 'te';
   });
   const [prayerEntries, setPrayerEntries] = useState<PrayerEntry[]>(() => loadPrayerEntries());
   const [isPrayerModalOpen, setIsPrayerModalOpen] = useState(false);

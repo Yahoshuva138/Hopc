@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
-import type { Language, PrayerEntry } from '../data/churchData';
+import { pickText, type Language, type PrayerEntry } from '../data/churchData';
 import { PrayerForm } from './PrayerForm';
 
 interface PrayerModalProps {
@@ -21,7 +21,6 @@ export function PrayerModal({
   onClose,
 }: PrayerModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const isEn = language === 'en';
 
   useEffect(() => {
     if (!isOpen) return;
@@ -53,19 +52,34 @@ export function PrayerModal({
               id="prayer-modal-title"
               className="font-serif text-2xl md:text-3xl font-medium text-[#141E2B]"
             >
-              {isEn ? 'Share a Prayer Request' : 'ప్రార్థన విన్నపం పంచుకోండి'}
+              {pickText(
+                {
+                  te: 'ప్రార్థన విన్నపం పంచుకోండి',
+                  kn: 'ಪ್ರಾರ್ಥನಾ ವಿನಂತಿ ಹಂಚಿಕೊಳ್ಳಿ',
+                  en: 'Share a Prayer Request',
+                },
+                language
+              )}
             </h2>
             <p className="mt-1 text-xs text-[#58606B]">
-              {isEn
-                ? 'House of Prayer Church · Huskur, Bengaluru'
-                : 'హౌస్ ఆఫ్ ప్రేయర్ చర్చ్ · హుస్కూరు, బెంగళూరు'}
+              {pickText(
+                {
+                  te: 'హౌస్ ఆఫ్ ప్రేయర్ చర్చ్ · హుస్కూరు, బెంగళూరు',
+                  kn: 'ಹೌಸ್ ಆಫ್ ಪ್ರೇಯರ್ ಚರ್ಚ್ · ಹುಸ್ಕೂರು, ಬೆಂಗಳೂರು',
+                  en: 'House of Prayer Church · Huskur, Bengaluru',
+                },
+                language
+              )}
             </p>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            aria-label={isEn ? 'Close prayer request dialog' : 'డైలాగ్ మూసివేయండి'}
+            aria-label={pickText(
+              { te: 'డైలాగ్ మూసివేయండి', kn: 'ಡೈಲಾಗ್ ಮುಚ್ಚಿ', en: 'Close dialog' },
+              language
+            )}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-[#58606B] hover:bg-[#EFECE6] hover:text-[#141E2B] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />

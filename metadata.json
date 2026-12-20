@@ -1,6 +1,6 @@
 {
   "name": "House of Prayer Church, Bengaluru",
-  "description": "A welcoming Telugu and English Christian fellowship in Huskur, Singena Agrahara Road, Bengaluru. Watch Sunday sermons, revival meetings, and devotional shorts, find directions, and submit prayer requests.",
+  "description": "A welcoming Telugu and Kannada Christian fellowship in Huskur, Singena Agrahara Road, Bengaluru. Watch Sunday sermons, revival meetings, and devotional shorts, find directions, and submit prayer requests.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

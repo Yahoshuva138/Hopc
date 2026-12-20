@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { CHURCH_INFO, GATHERINGS, type Language } from '../data/churchData';
+import { CHURCH_INFO, GATHERINGS, pickText, type Language } from '../data/churchData';
 
 interface GatheringsSectionProps {
   language: Language;
@@ -7,8 +7,6 @@ interface GatheringsSectionProps {
 }
 
 export function GatheringsSection({ language, onOpenPrayerModal }: GatheringsSectionProps) {
-  const isEn = language === 'en';
-
   return (
     <section
       id="gatherings"
@@ -17,13 +15,21 @@ export function GatheringsSection({ language, onOpenPrayerModal }: GatheringsSec
       <div className="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E]">
-              {isEn ? 'Life of the Church' : 'సంఘ జీవితం & కూడికలు'}
+            <p className="text-xs font-semibold tracking-widest text-[#9A7B3E]">
+              {pickText(
+                { te: 'సంఘ జీవితం & కూడికలు', kn: 'ಸಭಾ ಜೀವನ ಮತ್ತು ಕೂಟಗಳು', en: 'Church Life & Gatherings' },
+                language
+              )}
             </p>
-            <h2 className="mt-3 font-serif text-3xl md:text-4xl lg:text-[2.75rem] font-medium leading-[1.15] text-[#141E2B] text-balance">
-              {isEn
-                ? 'Gatherings Built Around Worship, Fasting, and Prayer'
-                : 'ఆరాధన, ఉపవాసం మరియు ప్రార్థన చుట్టూ నిర్మించిన కూడికలు'}
+            <h2 className="mt-3 font-serif text-3xl md:text-4xl lg:text-[2.55rem] font-medium leading-[1.25] text-[#141E2B] text-balance">
+              {pickText(
+                {
+                  te: 'ఆరాధన, ఉపవాసం మరియు ప్రార్థన చుట్టూ నిర్మించిన కూడికలు',
+                  kn: 'ಆರಾಧನೆ, ಉಪವಾಸ ಮತ್ತು ಪ್ರಾರ್ಥನೆಯ ಸುತ್ತಲೂ ನಿರ್ಮಿತವಾದ ಕೂಟಗಳು',
+                  en: 'Gatherings Built Around Worship, Fasting, and Prayer',
+                },
+                language
+              )}
             </h2>
           </div>
 
@@ -32,7 +38,14 @@ export function GatheringsSection({ language, onOpenPrayerModal }: GatheringsSec
             className="inline-flex items-center gap-1.5 border-b border-[#1E3A5F]/50 pb-0.5 text-sm font-medium text-[#1E3A5F] hover:border-[#1E3A5F] transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
           >
             <span>
-              {isEn ? 'Confirm Weekly Times' : 'వారపు సమయాలను తెలుసుకోండి'}
+              {pickText(
+                {
+                  te: 'వారపు సమయాలను తెలుసుకోండి',
+                  kn: 'ವಾರದ ಸಮಯಗಳನ್ನು ತಿಳಿಯಿರಿ',
+                  en: 'Call for Weekly Schedule',
+                },
+                language
+              )}
             </span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -50,42 +63,42 @@ export function GatheringsSection({ language, onOpenPrayerModal }: GatheringsSec
                     {item.number}.
                   </span>
                   <span className="text-xs font-medium text-[#58606B] text-right">
-                    {isEn ? item.timingEn : item.timingTe}
+                    {pickText(item.timing, language)}
                   </span>
                 </div>
 
-                <h3 className="mt-5 font-serif text-2xl md:text-[1.75rem] font-medium text-[#141E2B]">
-                  {isEn ? item.titleEn : item.titleTe}
+                <h3 className="mt-5 font-serif text-2xl md:text-[1.65rem] font-medium text-[#141E2B]">
+                  {pickText(item.title, language)}
                 </h3>
 
                 <p className="mt-3 text-sm md:text-[0.95rem] leading-relaxed text-[#3B424C]">
-                  {isEn ? item.summaryEn : item.summaryTe}
+                  {pickText(item.summary, language)}
                 </p>
               </div>
 
               <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#E3DFD7] pt-4 text-xs text-[#58606B]">
-                <span>{isEn ? item.noteEn : item.noteTe}</span>
+                <span>{pickText(item.note, language)}</span>
                 {item.number === '04' ? (
                   <button
                     type="button"
                     onClick={onOpenPrayerModal}
                     className="font-semibold text-[#1E3A5F] hover:underline whitespace-nowrap cursor-pointer"
                   >
-                    {isEn ? 'Send Request' : 'విన్నపం పంపండి'}
+                    {pickText({ te: 'విన్నపం పంపండి', kn: 'ವಿನಂತಿ ಕಳುಹಿಸಿ', en: 'Send Request' }, language)}
                   </button>
                 ) : item.number === '02' || item.number === '03' ? (
                   <a
                     href="#messages"
                     className="font-semibold text-[#1E3A5F] hover:underline whitespace-nowrap"
                   >
-                    {isEn ? 'Watch Archive' : 'వీడియో చూడండి'}
+                    {pickText({ te: 'వీడియో చూడండి', kn: 'ವೀಡಿಯೊ ನೋಡಿ', en: 'Watch Video' }, language)}
                   </a>
                 ) : (
                   <a
                     href="#visit"
                     className="font-semibold text-[#1E3A5F] hover:underline whitespace-nowrap"
                   >
-                    {isEn ? 'Directions' : 'మార్గం చూడండి'}
+                    {pickText({ te: 'మార్గం చూడండి', kn: 'ದಾರಿ ನೋಡಿ', en: 'Get Directions' }, language)}
                   </a>
                 )}
               </div>

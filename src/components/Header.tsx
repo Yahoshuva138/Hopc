@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import type { Language } from '../data/churchData';
+import { pickText, type Language } from '../data/churchData';
 
 interface HeaderProps {
   language: Language;
@@ -11,13 +11,16 @@ export function Header({ language, onOpenPrayerModal }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { href: '#about', label: language === 'en' ? 'About' : 'పరిచయం' },
-    { href: '#gatherings', label: language === 'en' ? 'Gatherings' : 'కూడికలు' },
-    { href: '#messages', label: language === 'en' ? 'Messages' : 'సందేశాలు' },
-    { href: '#visit', label: language === 'en' ? 'Visit' : 'సందర్శించండి' },
+    { href: '#about', label: pickText({ te: 'పరిచయం', kn: 'ಪರಿಚಯ', en: 'About' }, language) },
+    { href: '#gatherings', label: pickText({ te: 'కూడికలు', kn: 'ಕೂಟಗಳು', en: 'Gatherings' }, language) },
+    { href: '#messages', label: pickText({ te: 'సందేశాలు', kn: 'ಸಂದೇಶಗಳು', en: 'Messages' }, language) },
+    { href: '#visit', label: pickText({ te: 'సందర్శించండి', kn: 'ಭೇಟಿ ನೀಡಿ', en: 'Visit' }, language) },
   ];
 
-  const ctaLabel = language === 'en' ? 'Prayer Request' : 'ప్రార్థన విన్నపం';
+  const ctaLabel = pickText(
+    { te: 'ప్రార్థన విన్నపం', kn: 'ಪ್ರಾರ್ಥನಾ ವಿನಂತಿ', en: 'Prayer Request' },
+    language
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E3DFD7]/90 bg-[#FAF9F7]/95 backdrop-blur-sm">
@@ -32,7 +35,10 @@ export function Header({ language, onOpenPrayerModal }: HeaderProps) {
 
         {/* Zone 2: 4 clean single-line text navigation links */}
         <nav
-          aria-label={language === 'en' ? 'Primary navigation' : 'ప్రధాన నావిగేషన్'}
+          aria-label={pickText(
+            { te: 'ప్రధాన నావిగేషన్', kn: 'ಪ್ರಮುಖ ನ್ಯಾವಿಗೇಶನ್', en: 'Main navigation' },
+            language
+          )}
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#47505C]"
         >
           {navLinks.map((link) => (
@@ -61,7 +67,11 @@ export function Header({ language, onOpenPrayerModal }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileOpen
+                ? pickText({ te: 'మెనూ మూసివేయండి', kn: 'ಮೆನು ಮುಚ್ಚಿ', en: 'Close menu' }, language)
+                : pickText({ te: 'మెనూ తెరవండి', kn: 'ಮೆನು ತೆರೆಯಿರಿ', en: 'Open menu' }, language)
+            }
             className="inline-flex md:hidden items-center justify-center h-11 w-11 rounded-md text-[#141E2B] hover:bg-[#EAE6DE] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
@@ -72,7 +82,10 @@ export function Header({ language, onOpenPrayerModal }: HeaderProps) {
       {mobileOpen && (
         <nav
           id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
+          aria-label={pickText(
+            { te: 'మొబైల్ నావిగేషన్', kn: 'ಮೊಬೈಲ್ ನ್ಯಾವಿಗೇಶನ್', en: 'Mobile navigation' },
+            language
+          )}
           className="md:hidden border-t border-[#E3DFD7] bg-[#FAF9F7] px-5 py-4"
         >
           <div className="flex flex-col divide-y divide-[#E3DFD7]/70">

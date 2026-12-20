@@ -1,5 +1,5 @@
 import { ArrowRight, Phone, MapPin, Clock } from 'lucide-react';
-import { CHURCH_INFO, type Language } from '../data/churchData';
+import { CHURCH_INFO, pickText, type Language } from '../data/churchData';
 import { SafeImage } from './SafeImage';
 
 interface HeroSectionProps {
@@ -7,9 +7,13 @@ interface HeroSectionProps {
   onLanguageChange: (lang: Language) => void;
 }
 
-export function HeroSection({ language, onLanguageChange }: HeroSectionProps) {
-  const isEn = language === 'en';
+const LANGUAGE_OPTIONS: Array<{ code: Language; label: string }> = [
+  { code: 'te', label: 'తెలుగు' },
+  { code: 'kn', label: 'ಕನ್ನಡ' },
+  { code: 'en', label: 'English' },
+];
 
+export function HeroSection({ language, onLanguageChange }: HeroSectionProps) {
   return (
     <section id="top" className="relative w-full">
       {/* Full-bleed Architectural Hero */}
@@ -32,21 +36,36 @@ export function HeroSection({ language, onLanguageChange }: HeroSectionProps) {
         <div className="relative mx-auto flex min-h-[540px] lg:min-h-[620px] max-w-[1200px] flex-col justify-end px-5 pb-12 pt-24 md:px-8 md:pb-16">
           <div className="max-w-3xl">
             <p className="text-sm font-medium tracking-wide text-[#E5D4A8]">
-              {isEn
-                ? 'Huskur, Singena Agrahara Road · Bengaluru · Telugu & English Fellowship'
-                : 'హుస్కూరు, సింగెన అగ్రహారం రోడ్ · బెంగళూరు · తెలుగు & ఇంగ్లీష్ సహవాసం'}
+              {pickText(
+                {
+                  te: 'హుస్కూరు, సింగెన అగ్రహారం రోడ్ · బెంగళూరు · తెలుగు & కన్నడ సహవాసం',
+                  kn: 'ಹುಸ್ಕೂರು, ಸಿಂಗೇನ ಅಗ್ರಹಾರ ರಸ್ತೆ · ಬೆಂಗಳೂರು · ತೆಲುಗು ಮತ್ತು ಕನ್ನಡ ಸಹವಾಸ',
+                  en: 'Huskur, Singena Agrahara Rd · Bengaluru · Telugu & Kannada Fellowship',
+                },
+                language
+              )}
             </p>
 
-            <h1 className="mt-4 font-serif text-[clamp(2.5rem,5vw,4.25rem)] font-medium leading-[1.08] tracking-tight text-white text-balance">
-              {isEn
-                ? 'A House of Prayer for Every Family in Bengaluru'
-                : 'బెంగళూరులోని ప్రతి కుటుంబానికి ఒక ప్రార్థన మందిరము'}
+            <h1 className="mt-4 font-serif text-[clamp(2.2rem,4.4vw,3.75rem)] font-medium leading-[1.2] tracking-tight text-white text-balance">
+              {pickText(
+                {
+                  te: 'బెంగళూరులోని ప్రతి కుటుంబానికి ఒక ప్రార్థన మందిరము',
+                  kn: 'ಬೆಂಗಳೂರಿನ ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೂ ಒಂದು ಪ್ರಾರ್ಥನಾ ಮಂದಿರ',
+                  en: 'A House of Prayer for Every Family in Bengaluru',
+                },
+                language
+              )}
             </h1>
 
             <p className="mt-5 max-w-2xl text-base md:text-lg leading-relaxed text-[#E6E8EC]">
-              {isEn
-                ? 'Gather with us in Scripture, heartfelt worship, and united prayer. All neighbors across Huskur, Gulimangala, and Electronic City are warmly welcome.'
-                : 'వాక్య ధ్యానం, హృదయపూర్వక ఆరాధన మరియు ఐక్య ప్రార్థనలో మాతో కలిసి పాల్గొనండి. హుస్కూరు, గులిమంగళ మరియు ఎలక్ట్రానిక్ సిటీ పరిసర ప్రజలందరికీ సాదర ఆహ్వానం.'}
+              {pickText(
+                {
+                  te: 'వాక్య ధ్యానం, హృదయపూర్వక ఆరాధన మరియు ఐక్య ప్రార్థనలో మాతో కలిసి పాల్గొనండి. హుస్కూరు, గులిమంగళ మరియు ఎలక్ట్రానిక్ సిటీ పరిసర ప్రజలందరికీ సాదర ఆహ్వానం.',
+                  kn: 'ವಾಕ್ಯ ಧ್ಯಾನ, ಹೃದಯಪೂರ್ವಕ ಆರಾಧನೆ ಮತ್ತು ಒಗ್ಗಟ್ಟಿನ ಪ್ರಾರ್ಥನೆಯಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಭಾಗವಹಿಸಿ. ಹುಸ್ಕೂರು, ಗುಳಿಮಂಗಳ ಮತ್ತು ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ ಸುತ್ತಮುತ್ತಲಿನ ಎಲ್ಲರಿಗೂ ಆತ್ಮೀಯ ಸ್ವಾಗತ.',
+                  en: 'Join our Telugu and Kannada church family for Scripture teaching, heartfelt worship, and united prayer. Everyone across Huskur, Gulimangala, and Electronic City is warmly welcome.',
+                },
+                language
+              )}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -54,15 +73,29 @@ export function HeroSection({ language, onLanguageChange }: HeroSectionProps) {
                 href="#visit"
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-white px-6 py-2.5 text-sm font-semibold text-[#141E2B] hover:bg-[#EFECE6] transition-colors duration-150 whitespace-nowrap shrink-0"
               >
-                <span>{isEn ? 'Plan Your Visit' : 'మీ రాకను ప్లాన్ చేయండి'}</span>
+                <span>
+                  {pickText(
+                    { te: 'మీ రాకను ప్లాన్ చేయండి', kn: 'ಭೇಟಿ ಯೋಜಿಸಿ', en: 'Plan Your Visit' },
+                    language
+                  )}
+                </span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <a
                 href="#messages"
-                className="inline-flex min-h-[44px] items-center border-b border-white/70 pb-0.5 text-sm font-medium text-white hover:border-[#E5D4A8] hover:text-[#E5D4A8] transition-colors duration-150 whitespace-nowrap shrink-0"
+                className="group inline-flex min-h-[44px] items-center text-sm font-medium text-white hover:text-[#E5D4A8] transition-colors duration-150 whitespace-nowrap shrink-0"
               >
-                {isEn ? 'Watch Messages & Live Streams' : 'సందేశాలు & ప్రత్యక్ష ప్రసారాలు చూడండి'}
+                <span className="border-b border-white/70 pb-0.5 group-hover:border-[#E5D4A8] transition-colors duration-150">
+                  {pickText(
+                    {
+                      te: 'సందేశాలు & ప్రత్యక్ష ప్రసారాలు చూడండి',
+                      kn: 'ಸಂದೇಶಗಳು ಮತ್ತು ನೇರಪ್ರಸಾರ ವೀಕ್ಷಿಸಿ',
+                      en: 'Watch Sermons & Live Streams',
+                    },
+                    language
+                  )}
+                </span>
               </a>
             </div>
           </div>
@@ -71,65 +104,67 @@ export function HeroSection({ language, onLanguageChange }: HeroSectionProps) {
 
       {/* Operational Utility Ribbon */}
       <div className="border-b border-[#E3DFD7] bg-white">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-[#E3DFD7] px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[1.35fr_1.05fr_0.85fr_0.9fr] lg:divide-x md:px-8">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-[#E3DFD7] px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[1.15fr_1.05fr_0.75fr_1.15fr] lg:divide-x md:px-8">
           <a
             href="#visit"
-            className="flex items-center gap-2.5 py-4 lg:pr-6 text-sm text-[#272C33] hover:text-[#1E3A5F] transition-colors whitespace-nowrap"
+            className="flex items-center gap-2.5 py-4 lg:pr-5 text-sm text-[#272C33] hover:text-[#1E3A5F] transition-colors whitespace-nowrap"
           >
             <MapPin className="h-4 w-4 shrink-0 text-[#9A7B3E]" aria-hidden="true" />
             <span className="font-medium text-[#141E2B]">
-              {isEn ? 'Singena Agrahara Rd, Huskur' : 'సింగెన అగ్రహారం రోడ్, హుస్కూరు'}
+              {pickText(
+                {
+                  te: 'సింగెన అగ్రహారం రోడ్, హుస్కూరు',
+                  kn: 'ಸಿಂಗೇನ ಅಗ್ರಹಾರ ರಸ್ತೆ, ಹುಸ್ಕೂರು',
+                  en: 'Singena Agrahara Rd, Huskur',
+                },
+                language
+              )}
             </span>
           </a>
 
-          <div className="flex items-center gap-3 py-4 lg:px-6 text-sm text-[#272C33]">
+          <div className="flex items-center gap-2.5 py-4 lg:px-5 text-sm text-[#272C33]">
             <Clock className="h-4 w-4 shrink-0 text-[#9A7B3E]" aria-hidden="true" />
-            <span className="truncate">
-              {isEn ? CHURCH_INFO.hoursEn : CHURCH_INFO.hoursTe}
-            </span>
+            <span className="whitespace-nowrap">{pickText(CHURCH_INFO.hours, language)}</span>
           </div>
 
           <a
             href={CHURCH_INFO.phoneHref}
-            className="flex items-center gap-3 py-4 lg:px-6 text-sm text-[#272C33] hover:text-[#1E3A5F] transition-colors tabular-nums"
+            className="flex items-center gap-2.5 py-4 lg:px-5 text-sm text-[#272C33] hover:text-[#1E3A5F] transition-colors tabular-nums whitespace-nowrap"
           >
             <Phone className="h-4 w-4 shrink-0 text-[#9A7B3E]" aria-hidden="true" />
             <span className="font-medium text-[#141E2B]">{CHURCH_INFO.phoneDisplay}</span>
           </a>
 
-          <div className="flex items-center justify-between lg:justify-end gap-3 py-3 lg:pl-6">
-            <span className="text-xs font-medium text-[#58606B] whitespace-nowrap">
-              {isEn ? 'Language' : 'భాష'}
+          <div className="flex items-center justify-between lg:justify-end gap-2.5 py-3 lg:pl-5">
+            <span className="text-xs font-medium text-[#58606B] whitespace-nowrap sm:inline xl:inline lg:hidden">
+              {pickText({ te: 'భాష', kn: 'ಭಾಷೆ', en: 'Language' }, language)}
             </span>
             <div
               role="group"
-              aria-label="Site language"
-              className="inline-flex items-center rounded-md bg-[#F2F0EC] p-1"
+              aria-label={pickText(
+                { te: 'వెబ్‌సైట్ భాష ఎంచుకోండి', kn: 'ವೆಬ್‌ಸೈಟ್ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ', en: 'Select website language' },
+                language
+              )}
+              className="inline-flex items-center rounded-md bg-[#F2F0EC] p-1 shrink-0"
             >
-              <button
-                type="button"
-                aria-pressed={language === 'en'}
-                onClick={() => onLanguageChange('en')}
-                className={`px-3 py-1 text-xs font-semibold rounded transition-colors duration-150 whitespace-nowrap cursor-pointer ${
-                  language === 'en'
-                    ? 'bg-white text-[#141E2B] shadow-xs'
-                    : 'text-[#58606B] hover:text-[#141E2B]'
-                }`}
-              >
-                English
-              </button>
-              <button
-                type="button"
-                aria-pressed={language === 'te'}
-                onClick={() => onLanguageChange('te')}
-                className={`px-3 py-1 text-xs font-semibold rounded transition-colors duration-150 whitespace-nowrap cursor-pointer ${
-                  language === 'te'
-                    ? 'bg-white text-[#141E2B] shadow-xs'
-                    : 'text-[#58606B] hover:text-[#141E2B]'
-                }`}
-              >
-                తెలుగు
-              </button>
+              {LANGUAGE_OPTIONS.map((option) => {
+                const active = language === option.code;
+                return (
+                  <button
+                    key={option.code}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onLanguageChange(option.code)}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors duration-150 whitespace-nowrap cursor-pointer ${
+                      active
+                        ? 'bg-white text-[#141E2B] shadow-xs'
+                        : 'text-[#58606B] hover:text-[#141E2B]'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

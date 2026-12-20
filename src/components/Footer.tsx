@@ -1,4 +1,4 @@
-import { CHURCH_INFO, type Language } from '../data/churchData';
+import { CHURCH_INFO, pickText, type Language } from '../data/churchData';
 
 interface FooterProps {
   language: Language;
@@ -6,8 +6,6 @@ interface FooterProps {
 }
 
 export function Footer({ language, onOpenPrayerModal }: FooterProps) {
-  const isEn = language === 'en';
-
   return (
     <footer className="border-t border-[#E3DFD7] bg-[#141E2B] text-[#E6E8EC]">
       <div className="mx-auto max-w-[1200px] px-5 py-14 md:px-8">
@@ -20,9 +18,14 @@ export function Footer({ language, onOpenPrayerModal }: FooterProps) {
               House of Prayer Church
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#B6BFC9]">
-              {isEn
-                ? 'A welcoming Telugu and English Christian fellowship in Huskur, Singena Agrahara Road, Bengaluru.'
-                : 'బెంగళూరులోని హుస్కూరు, సింగెన అగ్రహారం రోడ్‌లో తెలుగు మరియు ఇంగ్లీష్ క్రైస్తవ సహవాసం.'}
+              {pickText(
+                {
+                  te: 'బెంగళూరులోని హుస్కూరు, సింగెన అగ్రహారం రోడ్‌లో తెలుగు మరియు కన్నడ క్రైస్తవ సహవాసం.',
+                  kn: 'ಬೆಂಗಳೂರಿನ ಹುಸ್ಕೂರು, ಸಿಂಗೇನ ಅಗ್ರಹಾರ ರಸ್ತೆಯಲ್ಲಿರುವ ತೆಲುಗು ಮತ್ತು ಕನ್ನಡ ಕ್ರೈಸ್ತ ಸಹವಾಸ.',
+                  en: 'A Telugu and Kannada Christian fellowship on Singena Agrahara Road, Huskur, Bengaluru.',
+                },
+                language
+              )}
             </p>
             <p className="mt-4 text-xs text-[#9DA8B6]">
               {CHURCH_INFO.addressLine1} · {CHURCH_INFO.addressLine2}
@@ -30,23 +33,29 @@ export function Footer({ language, onOpenPrayerModal }: FooterProps) {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-[#D8BE86]">
-              {isEn ? 'Explore' : 'విభాగాలు'}
+            <h3 className="font-sans text-xs font-semibold tracking-widest text-[#D8BE86]">
+              {pickText({ te: 'విభాగాలు', kn: 'ವಿಭಾಗಗಳು', en: 'Explore' }, language)}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#C9D0D8]">
               <li>
                 <a href="#about" className="hover:text-white transition-colors">
-                  {isEn ? 'About & Covenant' : 'పరిచయం & నిబంధన'}
+                  {pickText(
+                    { te: 'పరిచయం & నిబంధన', kn: 'ಪರಿಚಯ ಮತ್ತು ಒಡಂಬಡಿಕೆ', en: 'About & Covenant' },
+                    language
+                  )}
                 </a>
               </li>
               <li>
                 <a href="#gatherings" className="hover:text-white transition-colors">
-                  {isEn ? 'Gatherings' : 'కూడికలు'}
+                  {pickText({ te: 'కూడికలు', kn: 'ಕೂಟಗಳು', en: 'Gatherings' }, language)}
                 </a>
               </li>
               <li>
                 <a href="#messages" className="hover:text-white transition-colors">
-                  {isEn ? 'Messages & Streams' : 'సందేశాలు & ప్రసారాలు'}
+                  {pickText(
+                    { te: 'సందేశాలు & ప్రసారాలు', kn: 'ಸಂದೇಶಗಳು ಮತ್ತು ನೇರಪ್ರಸಾರ', en: 'Messages & Live' },
+                    language
+                  )}
                 </a>
               </li>
               <li>
@@ -55,15 +64,18 @@ export function Footer({ language, onOpenPrayerModal }: FooterProps) {
                   onClick={onOpenPrayerModal}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  {isEn ? 'Prayer Request' : 'ప్రార్థన విన్నపం'}
+                  {pickText(
+                    { te: 'ప్రార్థన విన్నపం', kn: 'ಪ್ರಾರ್ಥನಾ ವಿನಂತಿ', en: 'Prayer Request' },
+                    language
+                  )}
                 </button>
               </li>
             </ul>
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-[#D8BE86]">
-              {isEn ? 'Connect' : 'సంప్రదించండి'}
+            <h3 className="font-sans text-xs font-semibold tracking-widest text-[#D8BE86]">
+              {pickText({ te: 'సంప్రదించండి', kn: 'ಸಂಪರ್ಕಿಸಿ', en: 'Connect' }, language)}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#C9D0D8]">
               <li>
@@ -81,7 +93,10 @@ export function Footer({ language, onOpenPrayerModal }: FooterProps) {
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  {isEn ? 'Directions on Google Maps' : 'గూగుల్ మ్యాప్స్ మార్గం'}
+                  {pickText(
+                    { te: 'గూగుల్ మ్యాప్స్ మార్గం', kn: 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ದಾರಿ', en: 'Google Maps Directions' },
+                    language
+                  )}
                 </a>
               </li>
               <li>
@@ -100,7 +115,7 @@ export function Footer({ language, onOpenPrayerModal }: FooterProps) {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#9DA8B6] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} House of Prayer Church, Bengaluru.</p>
-          <p>{isEn ? CHURCH_INFO.covenantVerse.refEn : CHURCH_INFO.covenantVerse.refTe}</p>
+          <p>{pickText(CHURCH_INFO.covenantVerse.ref, language)}</p>
         </div>
       </div>
     </footer>
